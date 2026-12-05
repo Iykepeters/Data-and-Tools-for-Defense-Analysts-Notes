@@ -1,0 +1,62 @@
+
+Finding the Data
+
+
+Review some specific sources of security information that you may see coming from an AWS environment.
+
+AWS VPC Flow logs are a great source of network information. These logs capture IP traffic in/out of network interfaces in a VPC. The information in the logs is metadata, meaning the header and protocol information and statistics are captured, but the full payload is not. These logs are often used for:
+
+
+
+Diagnosing restrictive security group rules.
+Monitoring traffic into and out of your instance.
+Determining the direction of traffic.
+These AWS logs are equivalent to NetFlow in an on-prem environment.
+
+
+The S3 access logs available from Frothly's environment are useful to help understand information such as:
+
+Volume of requests
+Where requests are coming
+Who is issuing the requests
+What objects are being accessed
+ Who and what is being uploaded to the bucket
+S3 bucket access logging captures information on all requests made to a bucket, such as PUT, GET, and DELETE actions.
+
+AWS CloudTrail logs are useful to help understand information such as where, when, what, and who, is acting on an AWS environment.
+
+
+
+Any user, role, or service that attempts successfully or unsuccessfully to perform an action against a service in AWS will generate an AWS CloudTrail log containing information about that event.
+
+
+aws:config
+AWS Config is a service inside of AWS that maintains configuration data that includes:
+
+Network information (IP address, MAC address, hostname, interface, etc.)
+EC2 information (network above, type of instance, drive information, etc.)
+VPC information (names, subnets, hosts, logging, etc.)
+All “config” data
+
+
+Amazon GuardDuty is a threat detection service provided within the AWS environment. It continuously monitors for malicious activity and unauthorized behavior.
+
+
+
+GuardDuty acts as a cloud Intrusion Detection System (IDS). It is Region-based, automatic, and continuous, providing alerts for suspicious activities identified in a variety of sources such as AWS CloudTrail, VPC Flow, and DNS logs to name a few.
+
+
+
+
+Windows and beyond
+
+
+sign-in logs from Microsoft Azure, like many other services, can help you answer questions such as:
+
+How many failed sign-in attempts occurred over a period of time?
+Are users signing in from specific browsers or operating systems?
+You can also learn about the activity associated with a sign-in request by identifying the following details:
+
+Who: The identity (User) performing the sign-in.
+How: The client (Application) used for the sign-in.
+What: The target (Resource) accessed by the identity.
